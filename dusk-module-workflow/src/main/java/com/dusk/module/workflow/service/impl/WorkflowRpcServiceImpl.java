@@ -3,8 +3,8 @@ package com.dusk.module.workflow.service.impl;
 import com.dusk.module.workflow.service.IWorkflowService;
 import com.dusk.workflow.dto.*;
 import com.dusk.workflow.service.IWorkFlowRpcService;
-import org.apache.dubbo.config.annotation.DubboReference;
-import org.apache.dubbo.config.annotation.DubboService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
@@ -13,10 +13,10 @@ import java.util.Map;
  * @author : kefuming
  * @date : 2025/11/9 13:49
  */
-@DubboService
+@Service
 public class WorkflowRpcServiceImpl implements IWorkFlowRpcService {
 
-    @DubboReference
+    @Autowired
     private IWorkflowService workflowService;
 
     @Override

@@ -1,11 +1,15 @@
 # dusk-module-workflow
 
+> **本模块已并入模块化单体 `dusk-module-app`（2026-11）**：不再单独部署，端口/注册名/Nacos dataId 均已由单体统一持有；
+> 模块间调用改为进程内 Spring bean 注入，原 Dubbo 契约已移除。改造详情见
+> [`docs/单体化改造-微服务合并.md`](../docs/单体化改造-微服务合并.md)。
+
 DuskMS 的 **工作流（BPM）服务**，基于 Flowable 8 引擎，为业务系统提供统一的流程建模、发起、审批与流程图能力。
 
 - 聚合坐标：`dusk-module:dusk-module-workflow-group:1.2.0`
 - 服务坐标：`com.dusk:dusk-module-workflow:1.2.0`
 - 契约坐标：`com.dusk:dusk-module-workflow-shared:1.2.0`
-- 端口：dev/sit `53199`
+- 端口：并入单体，统一 `53201`（原 53199 已收敛）
 
 ## 核心功能
 
@@ -16,11 +20,11 @@ DuskMS 的 **工作流（BPM）服务**，基于 Flowable 8 引擎，为业务�
 - **流程图**：基于流程定义或运行实例生成 PNG 跟踪图（中文渲染、多节点高亮）。
 - **多租户**：所有引擎查询按 `tenantId` 过滤。
 - **权限**：`@Authorize` + `Pages.Activiti.*` 权限树。
-- **跨模块**：Dubbo RPC 对外暴露流程能力；审批时联动 auth 生成待办（`ITodoRpcService`）。
+- **跨模块**：通过 `IWorkFlowRpcService` 向同进程其他模块暴露流程能力；审批时联动 auth 生成待办（`ITodoRpcService`，直接 bean 注入）。
 
 ## 技术栈
 
-Java 25 · Spring Boot 4.0.8 · Flowable 8.0.0（由 Activiti 迁移而来）· Spring Data JPA · Dubbo 3.3.6 · Nacos · PostgreSQL ·
+Java 25 · Spring Boot 4.0.8 · Flowable 8.0.0（由 Activiti 迁移而来）· Spring Data JPA · Nacos · PostgreSQL ·
 `dusk-common-core` / `dusk-common-rpc` / `dusk-common-mqs` · MapStruct · Lombok。
 
 ## 模块结构

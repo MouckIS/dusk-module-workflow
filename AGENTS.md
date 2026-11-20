@@ -16,7 +16,7 @@
 | 工作流      | Flowable 8.0.0（BOM 管理）                      |
 | 持久化      | PostgreSQL（Druid）、JPA                        |
 | 注册 / 配置 | Nacos                                           |
-| RPC         | Dubbo 3.3.6                                     |
+| RPC         | 无（单体化后为进程内 bean 调用）                |
 | 其他        | Lombok、MapStruct、dusk-common-core / rpc / mqs |
 
 ## 3. 仓库结构
@@ -47,7 +47,7 @@ dusk-module-workflow/
 
 - 引擎服务使用 `@Autowired(required = false)` 注入；Controller 继承 `CruxBaseController`。
 - **双契约合一**：`IWorkflowService` 继承 `IWorkFlowRpcService`，`WorkflowServiceImpl` 同时实现 REST 与 RPC 契约。
-- `WorkflowRpcServiceImpl`（`@DubboService`）暴露 RPC，内部通过 `@DubboReference` 代理到本地 `WorkflowServiceImpl`。
+- `WorkflowRpcServiceImpl`（`@Service`）对外暴露流程能力，内部通过 `@Autowired` 代理到本地 `WorkflowServiceImpl`。
 - 下游依赖：`IUserRpcService`（用户信息）、`ITodoRpcService`（生成待办）。
 
 ## 5. 多租户与鉴权

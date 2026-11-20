@@ -11,6 +11,8 @@
     <name>dusk-module-workflow</name>
 
     <properties>
+        <!-- 作为模块化单体的库被 dusk-module-app 依赖，禁止 repackage 成可执行 fat jar -->
+        <spring-boot.repackage.skip>true</spring-boot.repackage.skip>
         <flyway.table>flyway_schema_history_workflow</flyway.table>
     </properties>
     <dependencies>

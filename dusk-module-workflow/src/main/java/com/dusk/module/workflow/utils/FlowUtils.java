@@ -8,7 +8,6 @@ import com.dusk.workflow.dto.WorkflowTaskDto;
 import com.dusk.workflow.service.IWorkFlowRpcService;
 import tools.jackson.databind.ObjectMapper;
 import lombok.SneakyThrows;
-import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -23,7 +22,7 @@ import java.util.stream.Collectors;
  */
 @Component
 public class FlowUtils {
-    @DubboReference
+    @Autowired
     private IWorkFlowRpcService workFlowRpcService;
     @Autowired
     private ObjectMapper objectMapper;

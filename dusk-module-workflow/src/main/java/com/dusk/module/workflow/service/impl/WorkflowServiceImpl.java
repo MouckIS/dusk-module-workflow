@@ -57,7 +57,6 @@ import lombok.extern.slf4j.Slf4j;
 //import org.activiti.engine.task.*;
 //import org.activiti.image.ProcessDiagramGenerator;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.dubbo.config.annotation.DubboReference;
 import org.flowable.bpmn.model.*;
 import org.flowable.common.engine.impl.de.odysseus.el.ExpressionFactoryImpl;
 import org.flowable.common.engine.impl.de.odysseus.el.util.SimpleContext;
@@ -115,13 +114,13 @@ public class WorkflowServiceImpl implements IWorkflowService {
     private HistoryService historyService;
     @Autowired(required = false)
     private FormService formService;
-    @DubboReference(timeout = 1500)
+    @Autowired
     private IUserRpcService userRpcService;
     @Resource
     private SecurityUtils securityUtils;
     @Resource
     private UserNameUtils userNameUtils;
-    @DubboReference
+    @Autowired
     private ITodoRpcService todoRpcService;
     @Resource
     private ObjectMapper objectMapper;
