@@ -139,7 +139,7 @@ public class WorkflowController extends CruxBaseController {
 
     @Schema(description = "查询流程定义里第一个节点得formkey(startEvent的formKey)")
     @PostMapping("/getProcessDefinitionFirstFormKey")
-    public String getProcessDefinitionFirstFormKey(@RequestParam String processKey) {
+    public String getProcessDefinitionFirstFormKey(@RequestParam("processKey") String processKey) {
         return workflowService.getProcessDefinitionFirstFormKey(processKey);
     }
 
