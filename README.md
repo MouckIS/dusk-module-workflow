@@ -109,6 +109,7 @@ mvn -s settings.xml test
 ## 数据库
 
 - 业务配置：`flyway_schema_history_workflow`（当前 dev 未启用）。
+- 迁移脚本：`src/main/resources/db/migration/V1__init_workflow.sql`（框架公共表：workerId / undo_log / 本地消息）。
 - Flowable 表：`ACT_*`，由引擎自动管理。
 - 流程变量 key 统一定义在 `FlowableConstants`（`activiti`、`activiTitle`、`activiTypeName`、`activiBusinessType`、
   `activiFilterStation`、`activiStarter`）。
